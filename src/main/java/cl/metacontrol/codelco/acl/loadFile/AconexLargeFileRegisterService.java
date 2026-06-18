@@ -214,7 +214,7 @@ public class AconexLargeFileRegisterService {
         sb.append("  <DocumentNumber>")
                 .append(request.getDocumentNumber()).append("_")
                 .append(request.getRevision()).append("_")
-                .append(request.getVersionNumber()).append("TEST")
+                .append(request.getVersionNumber())
                 .append("</DocumentNumber>\n");
         sb.append("  <Title>").append(request.getTitle()).append("</Title>\n");
         sb.append("  <DocumentTypeId>").append(request.getDocumentTypeId()).append("</DocumentTypeId>\n");

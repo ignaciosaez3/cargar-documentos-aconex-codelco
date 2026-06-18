@@ -54,6 +54,7 @@ public class MetadataRecord {
     private Boolean enviado;
     private Long procesado;
     private Long peso;
+    private String pathArchivo;
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaTermino;
     private Boolean existeDoc;

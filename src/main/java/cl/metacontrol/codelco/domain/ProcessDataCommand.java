@@ -38,10 +38,10 @@ public class ProcessDataCommand {
 
         try {
 
-            Optional<Long> sizeFile = sftpService.getFileSize(data.getNombreArchivo());
+            Optional<Long> sizeFile = sftpService.getFileSize(data.getArchivo());
 
             if (sizeFile.isPresent()) {
-                InputStream fileStream = sftpService.getFileStream(data.getNombreArchivo());
+                InputStream fileStream = sftpService.getFileStream(data.getArchivo());
                 handleFileExists(data, sizeFile.get(), fileStream);
             } else {
                 handleFileNotFound(data);
@@ -231,7 +231,8 @@ public class ProcessDataCommand {
             AconexLargeFileRegisterService.JobStatusResponse response = aconex.registerLargeFile(token, request, fileStream, data.getNombreArchivo());
 
             if ("DONE".equalsIgnoreCase(response.getStatus())){
-                var respuesta = sftpService.deleteFileIfExists(data.getNombreArchivo());
+//                var respuesta = sftpService.deleteFileIfExists(data.getArchivo());
+                data.setEnviado(true);
 
             }else {
                 metadataRepository.saveFromMetadata(data);
@@ -239,6 +240,7 @@ public class ProcessDataCommand {
 
             data.setFechaTermino(LocalDateTime.now());
             data.setProcesado(1L);
+
             data.setPeso(sizeFile);
 
             metadataRepository.updateMetadata(data);

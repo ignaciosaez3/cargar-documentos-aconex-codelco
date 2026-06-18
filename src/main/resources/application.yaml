@@ -10,14 +10,14 @@ spring:
     location: "classpath:static/metacontrol.txt"
   datasource:
     primary:
-      url: jdbc:mysql://50.6.61.23:3306/nufjztte_codelco?useSSL=false&serverTimezone=UTC
-      username: nufjztte_metacontrol
-      password: Codelco!2026
+      url: jdbc:mysql://localhost:3306/metadata_dev?useSSL=false&serverTimezone=UTC
+      username: "root"
+      password: "MyCodelco.2024"
       driver-class-name: com.mysql.cj.jdbc.Driver
     secondary:
-      url: jdbc:mysql://50.6.61.23:3306/nufjztte_matadata_pending?useSSL=false&serverTimezone=UTC
-      username: nufjztte_metacontrol
-      password: Codelco!2026
+      url: jdbc:mysql://localhost:3306/metadata_pending?useSSL=false&serverTimezone=UTC
+      username: "root"
+      password: "MyCodelco.2024"
       driver-class-name: com.mysql.cj.jdbc.Driver
 
 erp:
@@ -30,7 +30,7 @@ erp:
 
 logging:
   file:
-    path: ${user.home}\Downloads\logs api codelco
+    path: C:\Metacontrol\codelcoRun\logs
   level:
     root: INFO
 
@@ -38,46 +38,49 @@ queries:
   metadata:
     find-to-process: >
       SELECT 
-        p.projectno,
-        e.`id`,
-        e.`No. de documento`,
-        e.`Revisión`,
-        e.`Título`,
-        e.`Tipo`,
-        e.`Estatus`,
-        e.`Archivo`,
-        e.`Fecha del hito`,
-        e.`Fecha prevista de envío`,
-        e.`Creado por`,
-        e.`Notas adicionales`,
-        e.`Adherencia Metodologica`,
-        e.`Area Emisora`,
-        e.`Código División`,
-        e.`Código/Nombre Alternativo`,
-        e.`Emisor/Origen`,
-        e.`Especialidad`,
-        e.`Estatus de Revisión`,
-        e.`Fase`,
-        e.`Gerencia/API`,
-        e.`Nro. de Contrato`,
-        e.`Proveedor`,
-        e.`Rendición`,
-        e.`Tipo de Documento`,
-        e.`WBS`,
-        e.`Sustituir`,
-        e.`PathdeArchivo`,
-        e.`Copia de Archivo a Disco F`,
-        e.`enviado`,
-        e.`procesado`,
-        e.`peso`,
-        e.`fecha_inicio`,
-        e.`fecha_termino`,
-        e.`existe_doc`,
-        e.`version`
-      FROM nufjztte_codelco.externoaconex e
-      INNER JOIN nufjztte_codelco.project p ON e.proyecto = p.code
+          p.projectno,
+          e.`id`,
+          e.`No. de documento`,
+          e.`Revisión`,
+          e.`Título`,
+          e.`Tipo`,
+          e.`Estatus`,
+          e.`Archivo`,
+          e.`Fecha del hito`,
+          e.`Fecha prevista de envío`,
+          e.`Creado por`,
+          e.`Notas adicionales`,
+          e.`Adherencia Metodologica`,
+          e.`Area Emisora`,
+          e.`Código División`,
+          e.`Código/Nombre Alternativo`,
+          e.`Emisor/Origen`,
+          e.`Especialidad`,
+          e.`Estatus de Revisión`,
+          e.`Fase`,
+          e.`Gerencia/API`,
+          e.`Nro. de Contrato`,
+          e.`Proveedor`,
+          e.`Rendición`,
+          e.`Tipo de Documento`,
+          e.`WBS`,
+          e.`Sustituir`,
+          e.`PathdeArchivo`,
+          e.`Copia de Archivo a Disco F`,
+          e.`enviado`,
+          e.`procesado`,
+          e.`peso`,
+          e.`fecha_inicio`,
+          e.`fecha_termino`,
+          e.`existe_doc`,
+          e.`version`
+      FROM externoaconex e
+      INNER JOIN (
+          SELECT distinct(code), projectno 
+          FROM project
+      ) p ON e.proyecto = p.code
       WHERE e.existe_doc IS NULL 
-        AND (e.procesado = 0 OR e.procesado IS NULL) 
-        AND e.Archivo IS NOT NULL 
-        AND e.Archivo <> ''
-      ORDER BY id LIMIT ?
+            AND (e.procesado = 0 OR e.procesado IS NULL) 
+            AND e.Archivo IS NOT NULL 
+            AND e.Archivo <> ''
+      ORDER BY e.`No. de documento` ,e.`version`, e.`id` LIMIT ?

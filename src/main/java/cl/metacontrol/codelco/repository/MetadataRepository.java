@@ -110,13 +110,14 @@ public class MetadataRepository {
 
 
     public void updateMetadata(MetadataRecord data) {
-        String sql = "UPDATE externoaconex SET procesado = ?, peso = ?, fecha_inicio = ?, fecha_termino = ?, existe_doc = ? WHERE id = ?";
+        String sql = "UPDATE externoaconex SET procesado = ?, peso = ?, fecha_inicio = ?, fecha_termino = ?, existe_doc = ?, enviado= ? WHERE id = ?";
         primaryJdbcTemplate.update(sql,
                 data.getProcesado(),
                 data.getPeso(),
                 data.getFechaInicio() != null ? Timestamp.valueOf(data.getFechaInicio()) : null,
                 data.getFechaTermino() != null ? Timestamp.valueOf(data.getFechaTermino()) : null,
                 data.getExisteDoc(),
+                data.getEnviado(),
                 data.getId()
         );
     }

@@ -5,7 +5,7 @@
 
     <!-- APPENDER ARCHIVO -->
     <appender name="FILE" class="ch.qos.logback.core.FileAppender">
-        <file>${user.home}/Downloads/logs api codelco/proceso-${bySecond}.log</file>
+        <file>C:\Metacontrol\codelcoRun\logs\proceso-${bySecond}.log</file>
 
         <append>true</append>
 
